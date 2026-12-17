@@ -1,74 +1,97 @@
-# Medical Camp Management System (MCMS)
+# CareCamp — Frontend
 
-**Organizer Username:** shuvo@gmail.com  
-**Organizer Password:** shuvo123  
-**Live Site URL:** (https://mcms-auth.firebaseapp.com/)
+React 19 + Vite single-page application for the **CareCamp** Medical Camp Management System (MCMS), providing public camp discovery, Firebase authentication, role-based Organizer and Participant dashboards, and Stripe payment checkout.
 
----
+## Table of Contents
 
-## What is MCMS?
+- [Key Features](#key-features)
+- [Technology Stack](#technology-stack)
+- [Application Routes](#application-routes)
+- [Prerequisites](#prerequisites)
+- [Installation & Setup](#installation--setup)
+- [Environment Variables](#environment-variables)
+- [Available Scripts](#available-scripts)
+- [Deployment](#deployment)
 
-MCMS is a full-stack MERN app designed to make organizing and joining medical camps a breeze for both organizers and participants. Manage camps, register participants, track payments, get feedback, and more — all in one place.
+## Key Features
 
----
+- **Camp Discovery & Public Pages**: Browse available medical camps, view camp details, read success stories, FAQs, blogs, and submit inquiries via EmailJS (`ContactUs`).
+- **Authentication & Role-Based Routing**: Firebase Authentication paired with backend role resolution (`useUserRole`), `PrivateRoute`, `OrganizerRoute`, `ParticipantRoute`, and `PublicOnly` route guards.
+- **Organizer Dashboard**: Create and manage medical camps (`AddCamp`, `ManageCamps`, `CampFormModal`), review participant registrations (`ManageRegistrations`), and inspect analytics charts (`OrganizerAnalytics`).
+- **Participant Dashboard**: Manage registered camps, complete camp fee payments via Stripe Elements (`PaymentDialog`), submit camp feedback (`FeedbackModal`), view payment history, and track personal analytics.
+- **Media Uploads & Notifications**: Image uploads via ImgBB (`VITE_IMGBB_API_KEY`), in-app notifications, and light/dark theme switching (`ThemeProvider`).
 
-## Features
+## Technology Stack
 
-- 🔥 Responsive design for mobile, tablet & desktop — no crappy layouts here.
-- 🚀 Secure authentication with JWT & social logins (Google).
-- 🎯 Organizers can add, update, and delete camps with full CRUD support.
-- 👥 Participant registration modal with real-time participant count updates.
-- 📅 Search, sort, and paginate camps for easy browsing.
-- 📊 Participant dashboard with analytics charts showing their camp history.
-- 💬 Feedback and ratings system from participants, visible on homepage.
-- 💳 Payment integration with Stripe, tracking payment and confirmation statuses.
-- ⚙️ Organizer dashboard to manage camps and registrations with confirmations and cancellations.
-- 🛠️ Sweet alerts/toasts for all CRUD and auth operations — no annoying default alerts.
-- 🛑 404 page for those who wander off the beaten path.
-- 🦾 Environment variables hide all sensitive info like Firebase keys and DB creds.
-- 💻 Persistent login on private routes — no more random redirects to login on reload.
-- 📞 Footer with essential links and contact info for easy access.
+| Layer | Technology |
+| --- | --- |
+| **Framework & Build** | React 19, Vite 7, React Router 7 |
+| **Styling & UI** | Tailwind CSS 4, Material UI (`@mui/material`), Radix UI, Lucide React, Recharts |
+| **Data & Forms** | TanStack React Query, Axios, React Hook Form |
+| **Auth & Payments** | Firebase Auth (`firebase`), Stripe Elements (`@stripe/react-stripe-js`) |
+| **Integrations** | ImgBB (image hosting), EmailJS (`@emailjs/browser`) |
+| **Code Quality** | ESLint 9, Prettier, Husky, `lint-staged` |
+| **Hosting** | Firebase Hosting (`firebase.json`, `.firebaserc`) |
 
----
+## Application Routes
 
-## Tech Stack
+Defined in `src/routes/router.jsx`:
 
-- **Frontend:** React, React Router, React Hook Form, TanStack Query, Recharts, Tailwind CSS
-- **Backend:** Node.js, Express, MongoDB, JWT Authentication
-- **Payments:** Stripe
-- **Deployment:** Vercel/Netlify (Your choice)
+- **Public (`RootLayout`)**: `/`, `/available-camps`, `/success-stories`, `/about`, `/blog`, `/faqs`, `/docs`, `/pPolicy`, `/privacy`, `/terms`, `/contact`, `/camp-details/:campId`, `/feedback`
+- **Auth (`PublicOnly` + `AuthLayout`)**: `/login`, `/register`
+- **Organizer Dashboard (`/dashboard`, `OrganizerRoute`)**: `/dashboard/organizer-profile`, `/dashboard/organizer-analytics`, `/dashboard/add-camp`, `/dashboard/manage-camps`, `/dashboard/manage-registrations`, `/dashboard/manage-registered-camps`
+- **Participant Dashboard (`/dashboard`, `ParticipantRoute`)**: `/dashboard/analytics`, `/dashboard/participant-profile`, `/dashboard/profile`, `/dashboard/registered-camps`, `/dashboard/payment-history`
 
----
+## Prerequisites
 
-## Organizer Login Info
+- **Node.js** `20+`
+- Running instance of [`carecamp-backend`](https://github.com/mrshanshuvo/carecamp-backend)
 
-- Username: `shuvo@gmail.com`
-- Password: `shuvo123`
+## Installation & Setup
 
-_(Make sure to set this user manually in your database as per project requirements.)_
+```bash
+git clone https://github.com/mrshanshuvo/carecamp-frontend.git
+cd carecamp-frontend
+npm install
+```
 
----
+Create a `.env` file in the project root with the environment variables listed below, then start the development server:
 
-## Useful Links
+```bash
+npm run dev
+```
 
-- [Live Site](https://mcms-auth.firebaseapp.com/)
-- [Client GitHub Repo](https://github.com/Programming-Hero-Web-Course4/b11a12-client-side-mrshanshuvo)
-- [Server GitHub Repo](https://github.com/Programming-Hero-Web-Course4/b11a12-server-side-mrshanshuvo)
+## Environment Variables
 
----
+(No `.env.example` file is currently committed; the following `VITE_*` variables are read in `src/`.)
 
-## How to Run Locally
+| Variable | Description |
+| --- | --- |
+| `VITE_API_URL` | Backend API base URL (defaults to `http://localhost:5000`) |
+| `VITE_FIREBASE_API_KEY` | Firebase Web API key |
+| `VITE_FIREBASE_AUTH_DOMAIN` | Firebase Auth domain |
+| `VITE_FIREBASE_PROJECT_ID` | Firebase project ID |
+| `VITE_FIREBASE_STORAGE_BUCKET` | Firebase storage bucket |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | Firebase messaging sender ID |
+| `VITE_FIREBASE_APP_ID` | Firebase app ID |
+| `VITE_STRIPE_PK` | Stripe publishable key |
+| `VITE_IMGBB_API_KEY` | ImgBB API key for image uploads |
+| `VITE_EMAILJS_SERVICE_ID` | EmailJS service ID for contact form |
+| `VITE_EMAILJS_TEMPLATE_ID` | EmailJS template ID |
+| `VITE_EMAILJS_PUBLIC_KEY` | EmailJS public key |
 
-1. Clone both client and server repos.
-2. Setup `.env` files with your Firebase and MongoDB credentials.
-3. Run `npm install` and `npm start` on both projects.
-4. Use Postman or your browser to test API routes.
+## Available Scripts
 
----
+| Script | Command | Description |
+| --- | --- | --- |
+| `dev` | `vite` | Start Vite development server |
+| `build` | `vite build` | Build production bundle to `dist/` |
+| `preview` | `vite preview` | Preview production build locally |
+| `lint` | `eslint .` | Run ESLint |
+| `lint:fix` | `eslint . --fix` | Auto-fix ESLint issues |
+| `format` | `prettier --write .` | Format files with Prettier |
+| `format:check` | `prettier --check .` | Check Prettier formatting |
 
-Made with ❤️ by Shuvo  
-If you want to test the Organizer features, use the above credentials.
+## Deployment
 
----
-
-_Any questions? Hit me up._
+Configured for Firebase Hosting (`firebase.json` serves `dist/` with SPA rewrites to `/index.html`). GitHub Actions (`.github/workflows/ci.yml`) runs `npm run build` on pushes and pull requests.
